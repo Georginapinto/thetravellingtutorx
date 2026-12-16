@@ -6,6 +6,7 @@ import { FORMS } from "../constants/testIds";
 import { api } from "../lib/api";
 import { Honeypot } from "./Honeypot";
 import SafeSenderNote from "./SafeSenderNote";
+import { downloadFile, showSignupThanks } from "@/lib/signup";
 import { toast } from "sonner";
 import { CheckCircle2 } from "lucide-react";
 
@@ -19,17 +20,7 @@ export const LeadMagnetForm = ({
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
 
-  const triggerDownload = () => {
-    if (!downloadUrl) return;
-    const a = document.createElement("a");
-    a.href = downloadUrl;
-    a.target = "_blank";
-    a.rel = "noopener";
-    if (downloadFilename) a.download = downloadFilename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  };
+  const triggerDownload = () => downloadUrl && downloadFile(downloadUrl, downloadFilename);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -39,7 +30,9 @@ export const LeadMagnetForm = ({
       setDone(true);
       if (downloadUrl) {
         triggerDownload();
-        toast.success("Your download is on the way — also sent to your inbox.");
+        // Students and parents get the course/booster pack pop-up; teachers don't.
+        if (who === "teacher") toast.success("Your download is on the way — also sent to your inbox.");
+        else showSignupThanks();
       } else {
         toast.success(successToast || "Sent! Check your inbox in a few minutes.");
       }

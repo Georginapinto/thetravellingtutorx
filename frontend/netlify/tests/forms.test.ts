@@ -186,6 +186,8 @@ describe("POST /api/lead-magnet", () => {
     expect(download.html).toContain('href="https://example.test/resources/essay-super-structure-families.pdf"');
     expect(download.html).toContain("Hi Jordan");
     expect(download.html).toContain("junk/spam folder");
+    expect(download.html).toContain('href="https://example.test/resources#grade-transformation-course"');
+    expect(download.html).toContain('href="https://example.test/resources#grade-booster-packs"');
     expect(download.html).toContain('href="mailto:aqaexaminergeorginapinto@outlook.com"');
     expect(download.replyTo).toBe("owner@example.com");
   });

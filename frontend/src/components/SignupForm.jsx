@@ -1,5 +1,6 @@
 import React from "react";
-import { CheckCircle2, Download } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Honeypot } from "@/components/Honeypot";
@@ -24,6 +25,12 @@ export default function SignupForm({ source, cta = "Send My Free Essay Guide", d
             <Download className="w-4 h-4 mr-1" /> Download again
           </Button>
         </div>
+        <Link
+          to="/resources#grade-transformation-course"
+          className={`flex items-center justify-center gap-1.5 text-sm font-semibold ${dark ? "text-white" : "text-brand-maroon"} hover:underline`}
+        >
+          Want every exam question explained? See the Grade Transformation Course <ArrowRight className="w-4 h-4" />
+        </Link>
         <SafeSenderNote dark={dark} />
       </div>
     );

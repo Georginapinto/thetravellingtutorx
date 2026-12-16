@@ -7,6 +7,7 @@ import { SIGNUP_GUIDE } from "@/constants/site";
 // forms, pop-up, mobile bar). Storage can be blocked, so every access is guarded.
 const SIGNED_UP_KEY = "ttx_signed_up_v1";
 const OPEN_EVENT = "ttx:open-signup";
+const THANKS_EVENT = "ttx:signup-thanks";
 
 export const store = {
   get(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
@@ -20,16 +21,25 @@ export const onOpenSignupPopup = (fn) => {
   return () => window.removeEventListener(OPEN_EVENT, fn);
 };
 
-export const downloadGuide = () => {
+// After a free download: the thank-you pop-up that points to the paid resources.
+export const showSignupThanks = () => window.dispatchEvent(new Event(THANKS_EVENT));
+export const onSignupThanks = (fn) => {
+  window.addEventListener(THANKS_EVENT, fn);
+  return () => window.removeEventListener(THANKS_EVENT, fn);
+};
+
+// Downloads in place (no new tab) so the visitor stays on the page and sees
+// the thank-you pop-up. The file is on our own domain, so `download` works.
+export const downloadFile = (url, filename) => {
   const a = document.createElement("a");
-  a.href = SIGNUP_GUIDE.url;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.download = SIGNUP_GUIDE.filename;
+  a.href = url;
+  if (filename) a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
 };
+
+export const downloadGuide = () => downloadFile(SIGNUP_GUIDE.url, SIGNUP_GUIDE.filename);
 
 // `source` is saved with the subscriber so you can see which placement worked.
 export function useNewsletterSignup(source) {
@@ -47,7 +57,7 @@ export function useNewsletterSignup(source) {
       store.set(SIGNED_UP_KEY, "1");
       setDone(true);
       downloadGuide();
-      toast.success("You're in! Your free essay guide is downloading now.");
+      showSignupThanks();
     } catch {
       toast.error("Something went wrong — please try again.");
     } finally {

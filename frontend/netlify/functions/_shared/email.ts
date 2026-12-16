@@ -193,6 +193,19 @@ export function notifyTutorApplication(t: TutorApplicationInput, createdAt: stri
 
 // ---------- emails to visitors ----------
 
+// Points free-download visitors to the paid course and booster packs.
+const upsell = (siteOrigin: string) => {
+  const shop = escapeHtml(`${siteOrigin}/resources`);
+  return `
+        <div style="margin-top:24px; background:#FCE2EC; border-radius:12px; padding:18px; color:#2A1F26; font-size:14px; line-height:1.5;">
+          <p style="margin:0 0 6px 0; font-size:16px; font-weight:700;">Ready to go all the way to an A*?</p>
+          <p style="margin:0 0 10px 0;"><strong>Grade Transformation Course</strong> — videos of me explaining EVERY exam question, how to answer it step by step, plus A* model answers and practice questions.</p>
+          <p style="margin:0 0 16px 0;"><strong>Grade Booster Packs</strong> — A* model answers that give you a shortcut for revision.</p>
+          <a href="${shop}#grade-transformation-course" style="display:inline-block; background:#E11D67; color:#ffffff; text-decoration:none; font-weight:600; padding:10px 20px; border-radius:999px; margin:0 6px 6px 0;">Buy the course</a>
+          <a href="${shop}#grade-booster-packs" style="display:inline-block; background:#ffffff; color:#E11D67; text-decoration:none; font-weight:600; padding:10px 20px; border-radius:999px; border:1px solid #E11D67;">Shop booster packs</a>
+        </div>`;
+};
+
 export function sendLeadMagnetDownload(l: LeadMagnetInput, magnet: Magnet, downloadUrl: string) {
   const url = escapeHtml(downloadUrl);
   const title = escapeHtml(magnet.title);
@@ -210,6 +223,7 @@ export function sendLeadMagnetDownload(l: LeadMagnetInput, magnet: Magnet, downl
         <p style="color:#6B5E62; font-size:14px; margin:0;">If the button doesn't work, copy this link into your browser:<br>
           <a href="${url}" style="color:#E11D67; word-break:break-all;">${url}</a>
         </p>` +
+        upsell(new URL(downloadUrl).origin) +
         safeSenderNote() +
         footnote(
           "Questions about Sociology? Just reply to this email.<br>Georgina · The Travelling Tutor X",
