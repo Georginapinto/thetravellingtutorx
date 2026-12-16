@@ -8,13 +8,14 @@ import { TIKTOK_CLIPS } from "@/constants/site";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BRAND } from "@/constants/testIds";
-import { Award, BookOpenCheck, ClipboardCheck, Plane, Heart, Star, ArrowUpRight } from "lucide-react";
+import { Award, BookOpenCheck, GraduationCap, ClipboardCheck, Plane, Heart, Star, ArrowUpRight } from "lucide-react";
 
 const credentials = [
   { icon: ClipboardCheck, t: "AQA Sociology Examiner", d: "9 years marking national AQA exams — I know exactly what gets the marks." },
   { icon: BookOpenCheck, t: "Head of Sociology", d: "Led Sociology departments, designing courses and teaching thousands of students." },
   { icon: Award, t: "Director of Sixth Form", d: "Senior leadership: guiding students through exams and on to university, apprenticeships and careers." },
   { icon: Star, t: "Sociology Specialist", d: "Deep expertise in AQA Sociology — Education, Families, Beliefs, Crime, Theory & Methods." },
+  { icon: GraduationCap, t: "Psychology Tutor", d: "First-class Psychology degree from the University of Birmingham and an A* at A-Level." },
   { icon: Plane, t: "Workshop Leader", d: "Intensive in-person and online workshops focused on essay craft and exam technique." },
   { icon: Heart, t: "Founder, The Travelling Tutor X", d: "A Sociology brand built around students, parents and teachers." },
 ];

@@ -64,7 +64,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "craco build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/prerender.mjs",
     "test": "craco test",
     "dev:netlify": "npx --yes netlify-cli@27 dev",
     "test:functions": "vitest run --dir netlify/tests",

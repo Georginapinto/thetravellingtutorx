@@ -16,8 +16,8 @@ export const Footer = () => {
           <div className="md:col-span-2">
             <SignatureLogo />
             <p className="text-brand-mute mt-4 max-w-sm">
-              Examiner-led Psychology tutoring and resources from an AQA Psychology Examiner, Head of Social Sciences and
-              Director of Sixth Form. Building self-belief and helping students achieve their best grades.
+              Examiner-led Sociology tutoring and resources from an AQA Sociology Examiner, Head of Social Sciences and
+              Director of Sixth Form, plus Psychology tutoring from a first-class Psychology graduate. Building self-belief and helping students achieve their best grades.
             </p>
             <div className="flex gap-3 mt-6">
               <a href="mailto:help@thetravellingtutorx.co.uk" className="w-11 h-11 rounded-full bg-white grid place-items-center text-brand-maroon hover:bg-brand-maroon hover:text-white transition-colors" aria-label="Email">

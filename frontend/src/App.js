@@ -18,6 +18,7 @@ import Blog from "@/pages/Blog";
 import NotFound from "@/pages/NotFound";
 import InstallPrompt from "@/components/InstallPrompt";
 import ScrollManager from "@/components/ScrollManager";
+import RouteSeo from "@/components/RouteSeo";
 import { SignupPopup, StickySignupBar } from "@/components/SignupPopup";
 import SignupThanks from "@/components/SignupThanks";
 
@@ -26,6 +27,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <ScrollManager />
+        <RouteSeo />
         <Navbar />
         <main>
           <Routes>

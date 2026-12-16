@@ -10,13 +10,13 @@ import { downloadGuide, useNewsletterSignup } from "@/lib/signup";
 
 // Email box + button for the free essay guide. After signing up it swaps to a
 // confirmation with a "download again" button and a check-your-spam note.
-export default function SignupForm({ source, cta = "Send My Free Essay Guide", dark = false, testIds = true }) {
+export default function SignupForm({ source, cta = "Send My Free Essay Guide", dark = false, testIds = true, stacked = false }) {
   const s = useNewsletterSignup(source);
 
   if (s.done) {
     return (
       <div className="space-y-3">
-        <div className={`flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-2xl ${dark ? "bg-white/10" : "bg-brand-navySoft"}`}>
+        <div className={`flex flex-col gap-3 p-4 rounded-2xl ${stacked ? "" : "sm:flex-row sm:items-center"} ${dark ? "bg-white/10" : "bg-brand-navySoft"}`}>
           <CheckCircle2 className={`w-6 h-6 shrink-0 ${dark ? "text-white" : "text-brand-navyDeep"}`} />
           <p className={`flex-1 text-sm font-medium ${dark ? "text-white" : "text-brand-ink"}`}>
             You're in! Your guide is downloading — and examiner tips are on their way to your inbox.
@@ -38,7 +38,7 @@ export default function SignupForm({ source, cta = "Send My Free Essay Guide", d
 
   return (
     <div>
-      <form onSubmit={s.submit} className="relative flex flex-col sm:flex-row gap-3">
+      <form onSubmit={s.submit} className={`relative flex flex-col gap-3 ${stacked ? "" : "sm:flex-row"}`}>
         <Honeypot value={s.website} onChange={s.setWebsite} />
         <Input
           data-testid={testIds ? FORMS.newsletterEmail : undefined}
