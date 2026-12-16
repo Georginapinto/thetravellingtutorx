@@ -5,6 +5,8 @@ import { Label } from "./ui/label";
 import { FORMS } from "../constants/testIds";
 import { api } from "../lib/api";
 import { Honeypot } from "./Honeypot";
+import SafeSenderNote from "./SafeSenderNote";
+import { downloadFile, showSignupThanks } from "@/lib/signup";
 import { toast } from "sonner";
 import { CheckCircle2 } from "lucide-react";
 
@@ -18,17 +20,7 @@ export const LeadMagnetForm = ({
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
 
-  const triggerDownload = () => {
-    if (!downloadUrl) return;
-    const a = document.createElement("a");
-    a.href = downloadUrl;
-    a.target = "_blank";
-    a.rel = "noopener";
-    if (downloadFilename) a.download = downloadFilename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  };
+  const triggerDownload = () => downloadUrl && downloadFile(downloadUrl, downloadFilename);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -38,7 +30,9 @@ export const LeadMagnetForm = ({
       setDone(true);
       if (downloadUrl) {
         triggerDownload();
-        toast.success("Your download is on the way — also sent to your inbox.");
+        // Students and parents get the course/booster pack pop-up; teachers don't.
+        if (who === "teacher") toast.success("Your download is on the way — also sent to your inbox.");
+        else showSignupThanks();
       } else {
         toast.success(successToast || "Sent! Check your inbox in a few minutes.");
       }
@@ -59,6 +53,7 @@ export const LeadMagnetForm = ({
             <p className="text-brand-mute text-sm">{doneText || (downloadUrl ? "Your download should have opened — if not, tap the button below." : "Check your inbox — your pack is on its way.")}</p>
           </div>
         </div>
+        <SafeSenderNote />
         {downloadUrl && (
           <Button onClick={triggerDownload} data-testid="lead-redownload" className="w-full h-12 rounded-full bg-brand-maroon hover:bg-brand-maroonDeep text-white">
             Download again

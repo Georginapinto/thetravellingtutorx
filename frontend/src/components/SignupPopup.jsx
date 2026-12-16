@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import ExamCountdown from "@/components/ExamCountdown";
 import SignupForm from "@/components/SignupForm";
 import { PROOF } from "@/components/NewsletterSignup";
-import { hasSignedUp, onOpenSignupPopup, openSignupPopup, store } from "@/lib/signup";
+import { hasSignedUp, onOpenSignupPopup, onSignupThanks, openSignupPopup, store } from "@/lib/signup";
 
 const SEEN_KEY = "ttx_popup_seen_v1";
 const DISMISS_BAR_KEY = "ttx_signup_bar_dismissed_v1";
@@ -20,6 +20,8 @@ export function SignupPopup() {
   const { pathname } = useLocation();
 
   useEffect(() => onOpenSignupPopup(() => setOpen(true)), []);
+  // Make way for the thank-you pop-up once they've signed up.
+  useEffect(() => onSignupThanks(() => setOpen(false)), []);
 
   useEffect(() => {
     if (hasSignedUp() || store.get(SEEN_KEY) || NO_AUTO_PATHS.includes(pathname)) return;

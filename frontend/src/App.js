@@ -19,6 +19,7 @@ import NotFound from "@/pages/NotFound";
 import InstallPrompt from "@/components/InstallPrompt";
 import ScrollManager from "@/components/ScrollManager";
 import { SignupPopup, StickySignupBar } from "@/components/SignupPopup";
+import SignupThanks from "@/components/SignupThanks";
 
 function App() {
   return (
@@ -53,6 +54,7 @@ function App() {
         <InstallPrompt />
         <SignupPopup />
         <StickySignupBar />
+        <SignupThanks />
         <Toaster position="top-center" richColors />
       </BrowserRouter>
     </div>

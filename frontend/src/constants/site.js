@@ -148,3 +148,7 @@ export const SIGNUP_GUIDE = {
   url: "/resources/essay-super-structure-families.pdf",
   filename: "Essay-Super-Structure-Families-and-Households-10m.pdf",
 };
+
+// The address newsletters and offers are sent from. Shown after every sign-up
+// and enquiry so people can safe-list it.
+export const SAFE_SENDER_EMAIL = "aqaexaminergeorginapinto@outlook.com";
