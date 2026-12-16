@@ -33,10 +33,10 @@ export const PAGE_SEO = {
     h1: "Free Sociology Revision Resources",
   },
   "/blog": {
-    title: "AQA Sociology Revision Tips & Exam Technique Blog",
+    title: "AQA Sociology Blog | Examiner Insights",
     description:
-      "Examiner-written guides to AQA A-Level Sociology: how to get an A*, answer 20 and 30-mark questions, evaluate theories, and revise each paper.",
-    h1: "AQA Sociology Revision Tips & Exam Technique",
+      "Sociology insights and examiner thinking for AQA students, parents and teachers from The Travelling Tutor X. New posts coming soon.",
+    h1: "Sociology insights, essays & examiner thinking",
   },
   "/about": {
     title: "About Georgina | AQA Sociology Examiner & Tutor",

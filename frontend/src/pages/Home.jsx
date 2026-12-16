@@ -12,7 +12,6 @@ import SignupForm from "@/components/SignupForm";
 import { HOME, BRAND } from "@/constants/testIds";
 import { COURSE, TIKTOK_CLIPS } from "@/constants/site";
 import TikTokFeature from "@/components/TikTokFeature";
-import { ARTICLES } from "@/content/blog";
 
 const struggles = [
   { icon: PenLine, title: "Essay writing", problem: "Knowing the content but not how to structure a top-band essay.", fix: "Clear, reusable essay frameworks." },
@@ -42,7 +41,7 @@ const pathways = [
   {
     icon: Users,
     title: "For Teachers",
-    desc: "Training and mentoring for Psychology teachers and tutors.",
+    desc: "Training and mentoring for Sociology teachers and tutors.",
     to: "/teachers",
     cta: "Explore teacher support",
     items: [["Tutor Training Programme", "/tutor-partner"], ["Mentoring", "/teachers#mentoring"]],
@@ -89,9 +88,6 @@ export default function Home() {
                 <Link data-testid={HOME.heroBook} to="/resources" className="inline-flex items-center gap-1 text-brand-navyDeep hover:text-brand-maroon">
                   Shop revision resources <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link to="/blog" className="inline-flex items-center gap-1 text-brand-navyDeep hover:text-brand-maroon">
-                  Free revision guides <ArrowUpRight className="w-4 h-4" />
-                </Link>
               </div>
             </div>
 
@@ -99,7 +95,7 @@ export default function Home() {
               <div className="absolute -inset-4 bg-brand-maroonSoft rounded-[2.5rem] rotate-2" />
               <img
                 src={BRAND.heroPhoto}
-                alt="Georgina, AQA Psychology Examiner and founder of The Travelling Tutor X"
+                alt="Georgina, AQA Sociology Examiner and founder of The Travelling Tutor X"
                 className="relative w-full aspect-[4/5] object-cover object-top rounded-[2rem] shadow-medium"
               />
               <div className="absolute -bottom-5 -left-4 sm:-left-8 bg-white rounded-2xl shadow-medium px-4 py-3 border border-border/50">
@@ -134,7 +130,7 @@ export default function Home() {
             <SectionHeader
               eyebrow="examiner insight"
               title="Learn from someone who marks the exams."
-              lede="For 9 years I've marked real AQA Psychology scripts. I know exactly what examiners look for — and what costs students marks. That insight goes into every lesson and resource."
+              lede="For 9 years I've marked real AQA Sociology scripts. I know exactly what examiners look for — and what costs students marks. That insight goes into every lesson and resource."
             />
             <ul className="mt-7 space-y-4">
               {[
@@ -230,28 +226,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FREE REVISION GUIDES — links Google can follow to the articles */}
-      <section className="section-y bg-white">
-        <div className="container-px max-w-7xl mx-auto">
-          <SectionHeader
-            eyebrow="free revision guides"
-            title="Examiner advice you can use tonight."
-            lede="Step-by-step guides to AQA A-Level Sociology from someone who marks the exams."
-          />
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {ARTICLES.slice(0, 3).map((p) => (
-              <Link key={p.slug} to={`/blog/${p.slug}`} className="flex flex-col rounded-3xl p-7 bg-brand-cream border border-border/60 hover:-translate-y-1 hover:shadow-hover transition-all">
-                <span className="w-fit text-xs px-3 py-1 rounded-full bg-brand-maroonSoft text-brand-maroon font-semibold">{p.tag}</span>
-                <h3 className="mt-3 text-xl font-semibold text-brand-ink leading-snug">{p.title}</h3>
-                <p className="text-brand-mute text-sm mt-2 flex-1">{p.excerpt}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-brand-maroon text-sm font-semibold">Read guide <ArrowUpRight className="w-4 h-4" /></span>
-              </Link>
-            ))}
-          </div>
-          <Link to="/blog" className="mt-8 inline-flex items-center gap-1 font-semibold text-brand-maroon">All revision guides <ArrowUpRight className="w-4 h-4" /></Link>
-        </div>
-      </section>
-
       {/* 6. FEATURED COURSE */}
       <section className="section-y bg-white">
         <div className="container-px max-w-7xl mx-auto">
@@ -292,7 +266,7 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-white/75"><BadgePercent className="w-4 h-4" /> For schools</p>
               <h2 className="text-2xl md:text-3xl font-semibold mt-2">Exclusive discounts on resources for schools.</h2>
-              <p className="text-white/80 mt-2 max-w-2xl">Give your Psychology department examiner-written resources at exclusive discounted school rates.</p>
+              <p className="text-white/80 mt-2 max-w-2xl">Give your Sociology department examiner-written resources at exclusive discounted school rates.</p>
             </div>
             <Button asChild className="rounded-full h-12 px-7 bg-white text-brand-maroon hover:bg-brand-cream font-semibold">
               <Link to="/schools">Enquire for your school <ArrowUpRight className="w-4 h-4 ml-1" /></Link>

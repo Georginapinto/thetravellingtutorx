@@ -15,7 +15,6 @@ import Resources from "@/pages/Resources";
 import Schools from "@/pages/Schools";
 import FreeResources from "@/pages/FreeResources";
 import Blog from "@/pages/Blog";
-import BlogPost from "@/pages/BlogPost";
 import NotFound from "@/pages/NotFound";
 import InstallPrompt from "@/components/InstallPrompt";
 import ScrollManager from "@/components/ScrollManager";
@@ -43,7 +42,6 @@ function App() {
             <Route path="/parents" element={<Parents />} />
             <Route path="/free-resources" element={<FreeResources />} />
             <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
             {/* Old addresses, kept so existing links and bookmarks still work. */}
             <Route path="/students" element={<Navigate to="/tuition" replace />} />
             <Route path="/courses" element={<Navigate to="/tuition" replace />} />
