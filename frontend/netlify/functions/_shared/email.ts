@@ -87,6 +87,15 @@ const block = (label: string, body: string) => `
 const footnote = (text: string) =>
   `<p style="margin-top:22px; font-size:12px; color:#6B5E62;">${text}</p>`;
 
+// Shown to visitors so our emails stop landing in junk.
+export const SAFE_SENDER_EMAIL = "aqaexaminergeorginapinto@outlook.com";
+const safeSenderNote = () => `
+        <div style="margin-top:22px; background:#FBF7F2; border:1px solid #f1e2e8; border-radius:12px; padding:14px 16px; font-size:14px; line-height:1.5; color:#2A1F26;">
+          <strong>Can't see our emails?</strong> Please check your junk/spam folder, and add
+          <a href="mailto:${SAFE_SENDER_EMAIL}" style="color:#E11D67; font-weight:600; word-break:break-all;">${SAFE_SENDER_EMAIL}</a>
+          to your contacts or safe senders list so newsletters and offers reach you.
+        </div>`;
+
 const sentAt = (createdAt: string) =>
   `Sent ${escapeHtml(createdAt)} via thetravellingtutorx.co.uk`;
 
@@ -201,6 +210,7 @@ export function sendLeadMagnetDownload(l: LeadMagnetInput, magnet: Magnet, downl
         <p style="color:#6B5E62; font-size:14px; margin:0;">If the button doesn't work, copy this link into your browser:<br>
           <a href="${url}" style="color:#E11D67; word-break:break-all;">${url}</a>
         </p>` +
+        safeSenderNote() +
         footnote(
           "Questions about Sociology? Just reply to this email.<br>Georgina · The Travelling Tutor X",
         ),

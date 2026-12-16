@@ -185,6 +185,8 @@ describe("POST /api/lead-magnet", () => {
     expect(download.subject).toBe("Your free resource: Essay Super Structure: Families & Households (10m)");
     expect(download.html).toContain('href="https://example.test/resources/essay-super-structure-families.pdf"');
     expect(download.html).toContain("Hi Jordan");
+    expect(download.html).toContain("junk/spam folder");
+    expect(download.html).toContain('href="mailto:aqaexaminergeorginapinto@outlook.com"');
     expect(download.replyTo).toBe("owner@example.com");
   });
 

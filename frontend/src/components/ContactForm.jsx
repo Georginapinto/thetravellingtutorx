@@ -8,8 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { FORMS } from "../constants/testIds";
 import { api } from "../lib/api";
 import { Honeypot } from "./Honeypot";
+import SafeSenderNote from "./SafeSenderNote";
 import { toast } from "sonner";
-import { Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 
 const ROLES = ["student", "parent", "teacher", "other"];
 
@@ -22,6 +23,7 @@ export const ContactForm = () => {
     name: "", email: "", role: initialRole, subject: (params.get("subject") || "").slice(0, 200), message: "", website: "",
   });
   const [busy, setBusy] = useState(false);
+  const [sentName, setSentName] = useState(null);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -29,6 +31,7 @@ export const ContactForm = () => {
     try {
       await api.post("/contact", form);
       toast.success("Message sent — Georgina will reply within 24 hours.");
+      setSentName(form.name.trim().split(/\s+/)[0] || "there");
       setForm({ name: "", email: "", role: initialRole, subject: "", message: "", website: "" });
     } catch {
       toast.error("Couldn't send. Please try again.");
@@ -38,6 +41,29 @@ export const ContactForm = () => {
   };
 
   const u = (k) => (e) => setForm((s) => ({ ...s, [k]: e?.target ? e.target.value : e }));
+
+  if (sentName !== null) {
+    return (
+      <div className="space-y-4" data-testid="contact-success">
+        <div className="flex items-start gap-3 p-5 rounded-2xl bg-brand-navySoft border border-brand-navy/30">
+          <CheckCircle2 className="w-6 h-6 text-brand-navyDeep flex-none mt-0.5" />
+          <div>
+            <p className="font-semibold text-brand-ink">Thanks, {sentName} — your message is on its way.</p>
+            <p className="text-brand-mute text-sm">Georgina will reply personally within 24 hours.</p>
+          </div>
+        </div>
+        <SafeSenderNote />
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setSentName(null)}
+          className="h-12 rounded-full px-7"
+        >
+          Send another message
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={submit} className="relative space-y-5">

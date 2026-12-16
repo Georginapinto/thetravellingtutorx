@@ -5,6 +5,7 @@ import { Label } from "./ui/label";
 import { FORMS } from "../constants/testIds";
 import { api } from "../lib/api";
 import { Honeypot } from "./Honeypot";
+import SafeSenderNote from "./SafeSenderNote";
 import { toast } from "sonner";
 import { CheckCircle2 } from "lucide-react";
 
@@ -59,6 +60,7 @@ export const LeadMagnetForm = ({
             <p className="text-brand-mute text-sm">{doneText || (downloadUrl ? "Your download should have opened — if not, tap the button below." : "Check your inbox — your pack is on its way.")}</p>
           </div>
         </div>
+        <SafeSenderNote />
         {downloadUrl && (
           <Button onClick={triggerDownload} data-testid="lead-redownload" className="w-full h-12 rounded-full bg-brand-maroon hover:bg-brand-maroonDeep text-white">
             Download again
