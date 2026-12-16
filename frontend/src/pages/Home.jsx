@@ -8,9 +8,11 @@ import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import SignupForm from "@/components/SignupForm";
 import { HOME, BRAND } from "@/constants/testIds";
 import { COURSE, TIKTOK_CLIPS } from "@/constants/site";
 import TikTokFeature from "@/components/TikTokFeature";
+import { ARTICLES } from "@/content/blog";
 
 const struggles = [
   { icon: PenLine, title: "Essay writing", problem: "Knowing the content but not how to structure a top-band essay.", fix: "Clear, reusable essay frameworks." },
@@ -58,23 +60,38 @@ export default function Home() {
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-border text-sm text-brand-navyDeep font-medium">
                 <Award className="w-4 h-4 text-brand-maroon" /> AQA Expert Examiner
               </span>
-              <h1 className="mt-6 font-bold tracking-tight uppercase">
-                <span className="block text-[2.4rem] sm:text-6xl lg:text-[4rem] leading-[1.02] text-brand-navyDeep">Where Sociology and Psychology grades improve.</span>
-                <span className="block mt-3 text-2xl sm:text-4xl lg:text-[2.6rem] leading-[1.1] text-brand-maroon">Gain the examiner's edge.</span>
+              <h1 className="mt-6 font-bold tracking-tight text-[2.1rem] sm:text-5xl lg:text-[3.4rem] leading-[1.08] text-brand-navyDeep">
+                A-Level AQA Sociology Revision, Tuition{" "}
+                <span className="text-brand-maroon">&amp; Examiner-Led Courses</span>
               </h1>
-              <p className="mt-6 text-xl md:text-2xl text-brand-navyDeep font-medium">AQA tuition led by an examiner.</p>
-              <ul className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-brand-ink">
-                {["Build stronger essays", "Master exam technique", "Improve your grades"].map((t) => (
-                  <li key={t} className="flex items-center gap-2 font-medium"><CheckCircle2 className="w-5 h-5 text-brand-maroon" /> {t}</li>
-                ))}
-              </ul>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button data-testid={HOME.heroExplore} asChild className="h-13 px-8 rounded-full bg-brand-maroon hover:bg-brand-maroonDeep text-white shadow-soft font-semibold text-base">
-                  <Link to="/tuition">Explore Tuition <ArrowUpRight className="w-4 h-4 ml-1" /></Link>
-                </Button>
-                <Button data-testid={HOME.heroBook} asChild variant="outline" className="h-13 px-8 rounded-full border-brand-navyDeep/30 text-brand-navyDeep hover:bg-brand-navySoft font-semibold text-base">
-                  <Link to="/resources">Shop Resources</Link>
-                </Button>
+              <p className="mt-5 text-xl md:text-2xl text-brand-navyDeep font-medium leading-snug">
+                Expert support from an experienced AQA Sociology Examiner and Director of Sixth Form.
+              </p>
+              <p className="mt-3 text-lg text-brand-mute max-w-xl">
+                Improve your exam technique, master the specification and turn your knowledge into higher grades.
+              </p>
+
+              <div className="mt-7 rounded-3xl bg-white border border-border/70 shadow-soft p-5 md:p-6 max-w-xl" data-testid="hero-signup">
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-maroon">Free revision resources</p>
+                <p className="mt-1 text-xl md:text-2xl font-semibold text-brand-ink leading-tight">
+                  Get your free Sociology revision pack <span aria-hidden="true">&rarr;</span>
+                </p>
+                <p className="text-sm text-brand-mute mt-1.5 mb-4">
+                  The A* essay structure examiners reward, with an annotated model answer. Instant download.
+                </p>
+                <SignupForm source="hero" cta="Get My Free Pack" testIds={false} />
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                <Link data-testid={HOME.heroExplore} to="/tuition" className="inline-flex items-center gap-1 text-brand-navyDeep hover:text-brand-maroon">
+                  Explore tuition <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link data-testid={HOME.heroBook} to="/resources" className="inline-flex items-center gap-1 text-brand-navyDeep hover:text-brand-maroon">
+                  Shop revision resources <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link to="/blog" className="inline-flex items-center gap-1 text-brand-navyDeep hover:text-brand-maroon">
+                  Free revision guides <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
 
@@ -91,13 +108,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* NEWSLETTER SIGN-UP — straight after the hero for visibility */}
-      <section className="pb-16 md:pb-20">
-        <div className="container-px max-w-7xl mx-auto">
-          <NewsletterSignup source="homepage" />
         </div>
       </section>
 
@@ -161,6 +171,13 @@ export default function Home() {
         signupSource="home-tiktok"
       />
 
+      {/* NEWSLETTER SIGN-UP — second chance mid-page (the hero has one too) */}
+      <section className="pb-4 pt-4 md:pt-8">
+        <div className="container-px max-w-7xl mx-auto">
+          <NewsletterSignup source="homepage" />
+        </div>
+      </section>
+
       {/* 4. WHY STUDENTS STRUGGLE */}
       <section className="section-y bg-white">
         <div className="container-px max-w-7xl mx-auto">
@@ -210,6 +227,28 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FREE REVISION GUIDES — links Google can follow to the articles */}
+      <section className="section-y bg-white">
+        <div className="container-px max-w-7xl mx-auto">
+          <SectionHeader
+            eyebrow="free revision guides"
+            title="Examiner advice you can use tonight."
+            lede="Step-by-step guides to AQA A-Level Sociology from someone who marks the exams."
+          />
+          <div className="mt-10 grid md:grid-cols-3 gap-6">
+            {ARTICLES.slice(0, 3).map((p) => (
+              <Link key={p.slug} to={`/blog/${p.slug}`} className="flex flex-col rounded-3xl p-7 bg-brand-cream border border-border/60 hover:-translate-y-1 hover:shadow-hover transition-all">
+                <span className="w-fit text-xs px-3 py-1 rounded-full bg-brand-maroonSoft text-brand-maroon font-semibold">{p.tag}</span>
+                <h3 className="mt-3 text-xl font-semibold text-brand-ink leading-snug">{p.title}</h3>
+                <p className="text-brand-mute text-sm mt-2 flex-1">{p.excerpt}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-brand-maroon text-sm font-semibold">Read guide <ArrowUpRight className="w-4 h-4" /></span>
+              </Link>
+            ))}
+          </div>
+          <Link to="/blog" className="mt-8 inline-flex items-center gap-1 font-semibold text-brand-maroon">All revision guides <ArrowUpRight className="w-4 h-4" /></Link>
         </div>
       </section>
 

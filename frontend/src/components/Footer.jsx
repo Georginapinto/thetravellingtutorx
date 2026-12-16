@@ -50,7 +50,7 @@ export const Footer = () => {
               <li><Link to="/about#faqs" className="hover:text-brand-maroon">FAQs</Link></li>
               <li><Link to="/free-resources" className="hover:text-brand-maroon">Free Resources</Link></li>
               <li><Link to="/parents" className="hover:text-brand-maroon">For Parents</Link></li>
-              <li><Link to="/blog" className="hover:text-brand-maroon">Blog</Link></li>
+              <li><Link to="/blog" className="hover:text-brand-maroon">Revision Guides</Link></li>
               <li><Link to="/contact" className="hover:text-brand-maroon">Contact</Link></li>
             </ul>
           </div>
